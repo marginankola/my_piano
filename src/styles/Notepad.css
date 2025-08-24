@@ -1,0 +1,348 @@
+:root {
+  --primary-gradient: linear-gradient(
+    127deg,
+    #19052a 0%,           /* Nearly black purple */
+    #4a0661 30%,           /* Deep eggplant */
+    #432664 100%           /* Muted plum for softness */
+  );
+  --dark-bg: #252525;
+  --light-bg: #FFFDD0;
+  --accent-gold: rgb(242, 188, 0);
+  --accent-orange: rgb(241, 90, 37);
+  --shadow-dark: rgba(0,0,0,0.4) 0px 2px 4px, 
+    rgba(0,0,0,0.3) 0px 7px 13px -3px, 
+    rgba(0,0,0,0.2) 0px -3px 0px inset;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Main Notepad Container */
+.notepad-beautiful {
+  position: absolute;
+  top: 10px;
+  width: 500px;
+  height: 180px;
+  background: var(--dark-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-dark);
+  padding: 16px;
+  perspective: 1000px;
+  transition: var(--transition-smooth);
+  overflow: hidden;
+}
+
+/* Corner Expansion Effect */
+.notepad-beautiful::before,
+.notepad-beautiful::after {
+  position: absolute;
+  content: "";
+  width: 15%;
+  height: 15%;
+  background: var(--primary-gradient);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+.notepad-beautiful::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 12px 0 100%;
+  opacity: 0.8;
+}
+.notepad-beautiful::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 12px;
+  opacity: 0.8;
+}
+.notepad-beautiful:hover::before,
+.notepad-beautiful:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+.notepad-beautiful:hover::after {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.notepad-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Vintage Screws */
+.notepad-screws {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.screw {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #e0e0e0, #a0a0a0);
+  border: 1px solid #666;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+.screw::before {
+  content: "−";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 6px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Cassette-Style Input Area */
+.chip-input-area {
+  background: var(--light-bg);
+  border: 2px solid var(--dark-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  clip-path: polygon(3% 0, 97% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+  transition: var(--transition-smooth);
+  min-height: 36px;
+}
+.chip-input-area::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: #333;
+  opacity: 0.3;
+}
+.chip-input-area::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: #333;
+  opacity: 0.3;
+}
+.chip-input-area:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.chip-input-area:focus-within {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(242,188,0,0.2);
+}
+
+/* Cassette Tape Wheels */
+.tape-wheels {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--accent-gold);
+  height: 24px;
+  margin: 8px -2px 4px;
+  border-radius: 3px;
+  position: relative;
+}
+.tape-wheel {
+  width: 16px;
+  height: 16px;
+  border: 2px dashed #fff;
+  box-shadow: 0 0 0 3px #fff;
+  border-radius: 50%;
+  background: var(--dark-bg);
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+.tape-counter {
+  color: var(--dark-bg);
+  font-weight: bold;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Bottom Strip */
+.tape-bottom {
+  background: var(--accent-orange);
+  height: 14px;
+  margin: 0 -2px;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tape-time {
+  color: white;
+  font-size: 8px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+/* Premium Chips */
+.note-chip {
+  background: var(--primary-gradient);
+  color: white;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 2px 1px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  border: none;
+}
+.note-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+.note-chip:hover::before {
+  left: 100%;
+}
+.note-chip:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  filter: brightness(1.1);
+}
+.note-chip:active {
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* Placeholder Styling */
+.chip-placeholder {
+  color: #666;
+  font-style: italic;
+  font-size: 12px;
+  padding: 4px;
+}
+
+.notepad-beautiful:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-dark), 0 15px 30px rgba(0,0,0,0.2);
+}
+.notepad-beautiful:focus-within {
+  box-shadow: var(--shadow-dark), 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+@media (max-width: 600px) {
+  .notepad-beautiful {
+    width: 90vw; max-width: 400px; height: 160px; padding: 12px;
+  }
+  .chip-input-area { padding: 8px 10px; min-height: 32px; }
+  .note-chip { padding: 3px 8px; font-size: 10px; }
+  .tape-wheels { height: 20px; }
+  .tape-wheel { width: 12px; height: 12px; }
+  .tape-counter { font-size: 9px; }
+}
+
+.noselect {
+  -webkit-touch-callout: none; -webkit-user-select: none;
+  -moz-user-select: none; -ms-user-select: none; user-select: none;
+}
+
+/* =============================== */
+/* ALWAYS-RIGHT FIXED HISTORY DRAWER */
+/* =============================== */
+
+.history-drawer-overlay {
+  position: fixed;
+  inset: 0;                   /* full page */
+  background: rgba(49, 44, 80, 0.32); /* semi-dark overlay */
+  display: flex;
+  justify-content: flex-end;  /* drawer right! */
+  align-items: stretch;
+  z-index: 9999;              /* Above notepad */
+}
+
+.history-drawer {
+  width: 340px;
+  max-width: 96vw;
+  background: #f7f9fa;
+  box-shadow: -4px 0 16px rgba(0,0,0,0.11);
+  padding: 25px 22px 14px 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+  right: 0;
+  top: 0;
+}
+
+@media (max-width: 480px) {
+  .history-drawer {
+    width: 97vw;
+    padding: 16px 8px 8px 8px;
+  }
+}
+
+.close-btn {
+  position: absolute; top: 9px; right: 11px;
+  background: transparent;
+  border: none;
+  font-size: 28px; color: #888;
+  cursor: pointer;
+  z-index: 10;
+}
+.history-list {
+  margin-top: 18px; overflow-y: auto; max-height: 70vh;
+}
+.history-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 11px 6px 11px;
+  margin-bottom: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 2px rgba(44,62,80,0.06);
+}
+.history-seq {
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  color: #222;
+  overflow-x: auto;
+  max-width: 150px;
+  white-space: nowrap;
+}
+.history-actions button {
+  margin-left: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.history-actions button:hover {
+  background: #bbdefb;
+}
+.no-history {
+  color: #888;
+  font-style: italic;
+}

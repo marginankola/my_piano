@@ -1,0 +1,57 @@
+.controls-bar {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0 2px;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn {
+  background: #1f1f1f;           
+  color: #b3a9df;                
+  border: 2px solid #251c38;     
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  cursor: pointer;
+  box-shadow: 0 1.5px 4px #2224; /* subtle drop shadow */
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border 0.13s,
+    box-shadow 0.13s,
+    transform 0.13s;
+  outline: none;
+}
+
+/* Hover: lighter blue-lavender, gentle pop */
+.control-btn:hover,
+.control-btn:focus-visible {
+  background: rgb(54, 46, 78);
+  color: #000000;
+  border-color: #7268bf;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px #5044a644, 0 1.5px 4px #5044a688;
+}
+
+/* Active/clicked: deepened purple tone */
+.control-btn:active {
+  background: #251c38;
+  color: #ede9fc;
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px #281a3c55;
+}
+
+/* Disabled style */
+.control-btn:disabled,
+.control-btn[aria-disabled="true"] {
+  background: #28213c;
+  color: #b2addc;
+  border-color: #39375f;
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

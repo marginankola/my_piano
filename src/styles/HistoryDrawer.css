@@ -1,0 +1,65 @@
+.history-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.32);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 99;
+}
+.history-drawer {
+  width: 340px;
+  background: #f7f9fa;
+  box-shadow: -4px 0 16px rgba(0,0,0,0.11);
+  padding: 25px 22px 14px 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+.close-btn {
+  position: absolute; top: 9px; right: 11px;
+  background: transparent;
+  border: none;
+  font-size: 28px; color: #888;
+  cursor: pointer;
+}
+.history-list {
+  margin-top: 18px; overflow-y: auto; max-height: 70vh;
+}
+.history-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 11px 6px 11px;
+  margin-bottom: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 2px rgba(44, 62, 80, 0.06);
+}
+.history-seq {
+  font-family: "monospace";
+  font-size: 15px;
+  color: #222;
+  overflow-x: auto;
+  max-width: 150px;
+  white-space: nowrap;
+}
+.history-actions button {
+  margin-left: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.history-actions button:hover {
+  background: #bbdefb;
+}
+.no-history {
+  color: #888;
+  font-style: italic;
+}
